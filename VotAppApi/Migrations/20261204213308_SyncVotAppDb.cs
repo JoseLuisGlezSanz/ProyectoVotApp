@@ -6,13 +6,13 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace VotAppApi.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialCreate : Migration
+    public partial class SyncVotAppDb : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
-                name: "Candidato",
+                name: "Candidatos",
                 columns: table => new
                 {
                     IdCandidato = table.Column<int>(type: "int", nullable: false)
@@ -22,11 +22,11 @@ namespace VotAppApi.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Candidato", x => x.IdCandidato);
+                    table.PrimaryKey("PK_Candidatos", x => x.IdCandidato);
                 });
 
             migrationBuilder.CreateTable(
-                name: "ListaNominal",
+                name: "ListasNominales",
                 columns: table => new
                 {
                     IdListaNominal = table.Column<byte>(type: "tinyint", nullable: false),
@@ -35,11 +35,11 @@ namespace VotAppApi.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_ListaNominal", x => x.IdListaNominal);
+                    table.PrimaryKey("PK_ListasNominales", x => x.IdListaNominal);
                 });
 
             migrationBuilder.CreateTable(
-                name: "Administrador",
+                name: "Administradores",
                 columns: table => new
                 {
                     IdAdministrador = table.Column<int>(type: "int", nullable: false)
@@ -53,16 +53,16 @@ namespace VotAppApi.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Administrador", x => x.IdAdministrador);
+                    table.PrimaryKey("PK_Administradores", x => x.IdAdministrador);
                     table.ForeignKey(
                         name: "FK_Administrador_ListaNominal",
                         column: x => x.FKIdListaNominal,
-                        principalTable: "ListaNominal",
+                        principalTable: "ListasNominales",
                         principalColumn: "IdListaNominal");
                 });
 
             migrationBuilder.CreateTable(
-                name: "Votante",
+                name: "Votantes",
                 columns: table => new
                 {
                     ClaveElector = table.Column<string>(type: "char(18)", unicode: false, fixedLength: true, maxLength: 18, nullable: false),
@@ -78,16 +78,16 @@ namespace VotAppApi.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Votante", x => x.ClaveElector);
+                    table.PrimaryKey("PK_Votantes", x => x.ClaveElector);
                     table.ForeignKey(
                         name: "FK_Votante_ListaNominal",
                         column: x => x.FKIdListaNominal,
-                        principalTable: "ListaNominal",
+                        principalTable: "ListasNominales",
                         principalColumn: "IdListaNominal");
                 });
 
             migrationBuilder.CreateTable(
-                name: "Voto",
+                name: "Votos",
                 columns: table => new
                 {
                     IdVoto = table.Column<long>(type: "bigint", nullable: false)
@@ -98,61 +98,61 @@ namespace VotAppApi.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Voto", x => x.IdVoto);
+                    table.PrimaryKey("PK_Votos", x => x.IdVoto);
                     table.ForeignKey(
                         name: "FK_Voto_Candidato",
                         column: x => x.FKIdCandidato,
-                        principalTable: "Candidato",
+                        principalTable: "Candidatos",
                         principalColumn: "IdCandidato");
                     table.ForeignKey(
                         name: "FK_Voto_ListaNominal",
                         column: x => x.FKIdListaNominal,
-                        principalTable: "ListaNominal",
+                        principalTable: "ListasNominales",
                         principalColumn: "IdListaNominal");
                 });
 
             migrationBuilder.CreateIndex(
-                name: "IX_Administrador_FKIdListaNominal",
-                table: "Administrador",
+                name: "IX_Administradores_FKIdListaNominal",
+                table: "Administradores",
                 column: "FKIdListaNominal");
 
             migrationBuilder.CreateIndex(
                 name: "UQ_Administrador_Correo",
-                table: "Administrador",
+                table: "Administradores",
                 column: "Correo",
                 unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "UQ_ListaNominal_Nombre",
-                table: "ListaNominal",
+                table: "ListasNominales",
                 column: "NombreEstado",
                 unique: true);
 
             migrationBuilder.CreateIndex(
-                name: "IX_Votante_FKIdListaNominal",
-                table: "Votante",
+                name: "IX_Votantes_FKIdListaNominal",
+                table: "Votantes",
                 column: "FKIdListaNominal");
 
             migrationBuilder.CreateIndex(
                 name: "UQ_Votante_Correo",
-                table: "Votante",
+                table: "Votantes",
                 column: "Correo",
                 unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "UQ_Votante_Telefono",
-                table: "Votante",
+                table: "Votantes",
                 column: "Telefono",
                 unique: true);
 
             migrationBuilder.CreateIndex(
-                name: "IX_Voto_FKIdCandidato",
-                table: "Voto",
+                name: "IX_Votos_FKIdCandidato",
+                table: "Votos",
                 column: "FKIdCandidato");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Voto_FKIdListaNominal",
-                table: "Voto",
+                name: "IX_Votos_FKIdListaNominal",
+                table: "Votos",
                 column: "FKIdListaNominal");
         }
 
@@ -160,19 +160,19 @@ namespace VotAppApi.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "Administrador");
+                name: "Administradores");
 
             migrationBuilder.DropTable(
-                name: "Votante");
+                name: "Votantes");
 
             migrationBuilder.DropTable(
-                name: "Voto");
+                name: "Votos");
 
             migrationBuilder.DropTable(
-                name: "Candidato");
+                name: "Candidatos");
 
             migrationBuilder.DropTable(
-                name: "ListaNominal");
+                name: "ListasNominales");
         }
     }
 }

@@ -12,8 +12,8 @@ using VotAppApi.Models;
 namespace VotAppApi.Migrations
 {
     [DbContext(typeof(VotAppDbContext))]
-    [Migration("20261203124301_InitialCreate")]
-    partial class InitialCreate
+    [Migration("20261204213308_SyncVotAppDb")]
+    partial class SyncVotAppDb
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -25,7 +25,7 @@ namespace VotAppApi.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("VotAppApi.Models.Administrador", b =>
+            modelBuilder.Entity("VotAppApi.Models.Administradores", b =>
                 {
                     b.Property<int>("IdAdministrador")
                         .ValueGeneratedOnAdd()
@@ -71,10 +71,10 @@ namespace VotAppApi.Migrations
                     b.HasIndex(new[] { "Correo" }, "UQ_Administrador_Correo")
                         .IsUnique();
 
-                    b.ToTable("Administrador");
+                    b.ToTable("Administradores");
                 });
 
-            modelBuilder.Entity("VotAppApi.Models.Candidato", b =>
+            modelBuilder.Entity("VotAppApi.Models.Candidatos", b =>
                 {
                     b.Property<int>("IdCandidato")
                         .ValueGeneratedOnAdd()
@@ -96,10 +96,10 @@ namespace VotAppApi.Migrations
 
                     b.HasKey("IdCandidato");
 
-                    b.ToTable("Candidato");
+                    b.ToTable("Candidatos");
                 });
 
-            modelBuilder.Entity("VotAppApi.Models.ListaNominal", b =>
+            modelBuilder.Entity("VotAppApi.Models.ListasNominales", b =>
                 {
                     b.Property<byte>("IdListaNominal")
                         .HasColumnType("tinyint");
@@ -120,10 +120,10 @@ namespace VotAppApi.Migrations
                     b.HasIndex(new[] { "NombreEstado" }, "UQ_ListaNominal_Nombre")
                         .IsUnique();
 
-                    b.ToTable("ListaNominal");
+                    b.ToTable("ListasNominales");
                 });
 
-            modelBuilder.Entity("VotAppApi.Models.Votante", b =>
+            modelBuilder.Entity("VotAppApi.Models.Votantes", b =>
                 {
                     b.Property<string>("ClaveElector")
                         .HasMaxLength(18)
@@ -186,10 +186,10 @@ namespace VotAppApi.Migrations
                     b.HasIndex(new[] { "Telefono" }, "UQ_Votante_Telefono")
                         .IsUnique();
 
-                    b.ToTable("Votante");
+                    b.ToTable("Votantes");
                 });
 
-            modelBuilder.Entity("VotAppApi.Models.Voto", b =>
+            modelBuilder.Entity("VotAppApi.Models.Votos", b =>
                 {
                     b.Property<long>("IdVoto")
                         .ValueGeneratedOnAdd()
@@ -216,13 +216,13 @@ namespace VotAppApi.Migrations
 
                     b.HasIndex("FkidListaNominal");
 
-                    b.ToTable("Voto");
+                    b.ToTable("Votos");
                 });
 
-            modelBuilder.Entity("VotAppApi.Models.Administrador", b =>
+            modelBuilder.Entity("VotAppApi.Models.Administradores", b =>
                 {
-                    b.HasOne("VotAppApi.Models.ListaNominal", "FkidListaNominalNavigation")
-                        .WithMany("Administrador")
+                    b.HasOne("VotAppApi.Models.ListasNominales", "FkidListaNominalNavigation")
+                        .WithMany("Administradores")
                         .HasForeignKey("FkidListaNominal")
                         .IsRequired()
                         .HasConstraintName("FK_Administrador_ListaNominal");
@@ -230,10 +230,10 @@ namespace VotAppApi.Migrations
                     b.Navigation("FkidListaNominalNavigation");
                 });
 
-            modelBuilder.Entity("VotAppApi.Models.Votante", b =>
+            modelBuilder.Entity("VotAppApi.Models.Votantes", b =>
                 {
-                    b.HasOne("VotAppApi.Models.ListaNominal", "FkidListaNominalNavigation")
-                        .WithMany("Votante")
+                    b.HasOne("VotAppApi.Models.ListasNominales", "FkidListaNominalNavigation")
+                        .WithMany("Votantes")
                         .HasForeignKey("FkidListaNominal")
                         .IsRequired()
                         .HasConstraintName("FK_Votante_ListaNominal");
@@ -241,16 +241,16 @@ namespace VotAppApi.Migrations
                     b.Navigation("FkidListaNominalNavigation");
                 });
 
-            modelBuilder.Entity("VotAppApi.Models.Voto", b =>
+            modelBuilder.Entity("VotAppApi.Models.Votos", b =>
                 {
-                    b.HasOne("VotAppApi.Models.Candidato", "FkidCandidatoNavigation")
-                        .WithMany("Voto")
+                    b.HasOne("VotAppApi.Models.Candidatos", "FkidCandidatoNavigation")
+                        .WithMany("Votos")
                         .HasForeignKey("FkidCandidato")
                         .IsRequired()
                         .HasConstraintName("FK_Voto_Candidato");
 
-                    b.HasOne("VotAppApi.Models.ListaNominal", "FkidListaNominalNavigation")
-                        .WithMany("Voto")
+                    b.HasOne("VotAppApi.Models.ListasNominales", "FkidListaNominalNavigation")
+                        .WithMany("Votos")
                         .HasForeignKey("FkidListaNominal")
                         .IsRequired()
                         .HasConstraintName("FK_Voto_ListaNominal");
@@ -260,18 +260,18 @@ namespace VotAppApi.Migrations
                     b.Navigation("FkidListaNominalNavigation");
                 });
 
-            modelBuilder.Entity("VotAppApi.Models.Candidato", b =>
+            modelBuilder.Entity("VotAppApi.Models.Candidatos", b =>
                 {
-                    b.Navigation("Voto");
+                    b.Navigation("Votos");
                 });
 
-            modelBuilder.Entity("VotAppApi.Models.ListaNominal", b =>
+            modelBuilder.Entity("VotAppApi.Models.ListasNominales", b =>
                 {
-                    b.Navigation("Administrador");
+                    b.Navigation("Administradores");
 
-                    b.Navigation("Votante");
+                    b.Navigation("Votantes");
 
-                    b.Navigation("Voto");
+                    b.Navigation("Votos");
                 });
 #pragma warning restore 612, 618
         }
