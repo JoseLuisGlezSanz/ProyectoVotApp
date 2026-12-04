@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace VotAppApi.Models;
 
-public partial class Votante
+public partial class Votantes
 {
     public string ClaveElector { get; set; } = null!;
 
@@ -25,5 +25,5 @@ public partial class Votante
 
     public byte FkidListaNominal { get; set; }
 
-    public virtual ListaNominal FkidListaNominalNavigation { get; set; } = null!;
+    public virtual ListasNominales FkidListaNominalNavigation { get; set; } = null!;
 }

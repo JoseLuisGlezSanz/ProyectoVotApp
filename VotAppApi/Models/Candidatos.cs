@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace VotAppApi.Models;
 
-public partial class Candidato
+public partial class Candidatos
 {
     public int IdCandidato { get; set; }
 
@@ -11,5 +11,5 @@ public partial class Candidato
 
     public string PartidoCoalicion { get; set; } = null!;
 
-    public virtual ICollection<Voto> Voto { get; set; } = new List<Voto>();
+    public virtual ICollection<Votos> Votos { get; set; } = new List<Votos>();
 }

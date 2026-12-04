@@ -177,3 +177,4 @@ D:\SCHOOL-ISC\9 Semestre\Diseño y Desarrollo Front-End\UNIDAD 3\ProyectoVotApp\
 D:\SCHOOL-ISC\9 Semestre\Diseño y Desarrollo Front-End\UNIDAD 3\ProyectoVotApp\VotAppApi\obj\Debug\net10.0\VotAppApi.pdb
 D:\SCHOOL-ISC\9 Semestre\Diseño y Desarrollo Front-End\UNIDAD 3\ProyectoVotApp\VotAppApi\obj\Debug\net10.0\VotAppApi.genruntimeconfig.cache
 D:\SCHOOL-ISC\9 Semestre\Diseño y Desarrollo Front-End\UNIDAD 3\ProyectoVotApp\VotAppApi\obj\Debug\net10.0\ref\VotAppApi.dll
+D:\SCHOOL-ISC\9 Semestre\Diseño y Desarrollo Front-End\UNIDAD 3\ProyectoVotApp\VotAppApi\obj\Debug\net10.0\VotAppApi.sourcelink.json

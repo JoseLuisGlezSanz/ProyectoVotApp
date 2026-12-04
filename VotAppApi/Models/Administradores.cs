@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace VotAppApi.Models;
 
-public partial class Administrador
+public partial class Administradores
 {
     public int IdAdministrador { get; set; }
 
@@ -19,5 +19,5 @@ public partial class Administrador
 
     public byte FkidListaNominal { get; set; }
 
-    public virtual ListaNominal FkidListaNominalNavigation { get; set; } = null!;
+    public virtual ListasNominales FkidListaNominalNavigation { get; set; } = null!;
 }

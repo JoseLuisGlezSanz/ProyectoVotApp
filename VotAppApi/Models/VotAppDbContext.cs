@@ -15,22 +15,22 @@ public partial class VotAppDbContext : DbContext
     {
     }
 
-    public virtual DbSet<Administrador> Administrador { get; set; }
+    public virtual DbSet<Administradores> Administradores { get; set; }
 
-    public virtual DbSet<Candidato> Candidato { get; set; }
+    public virtual DbSet<Candidatos> Candidatos { get; set; }
 
-    public virtual DbSet<ListaNominal> ListaNominal { get; set; }
+    public virtual DbSet<ListasNominales> ListasNominales { get; set; }
 
-    public virtual DbSet<Votante> Votante { get; set; }
+    public virtual DbSet<Votantes> Votantes { get; set; }
 
-    public virtual DbSet<Voto> Voto { get; set; }
+    public virtual DbSet<Votos> Votos { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         => optionsBuilder.UseSqlServer("name=SqlServerConnection");
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.Entity<Administrador>(entity =>
+        modelBuilder.Entity<Administradores>(entity =>
         {
             entity.HasKey(e => e.IdAdministrador);
 
@@ -50,13 +50,13 @@ public partial class VotAppDbContext : DbContext
                 .HasMaxLength(50)
                 .IsUnicode(false);
 
-            entity.HasOne(d => d.FkidListaNominalNavigation).WithMany(p => p.Administrador)
+            entity.HasOne(d => d.FkidListaNominalNavigation).WithMany(p => p.Administradores)
                 .HasForeignKey(d => d.FkidListaNominal)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Administrador_ListaNominal");
         });
 
-        modelBuilder.Entity<Candidato>(entity =>
+        modelBuilder.Entity<Candidatos>(entity =>
         {
             entity.HasKey(e => e.IdCandidato);
 
@@ -68,7 +68,7 @@ public partial class VotAppDbContext : DbContext
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<ListaNominal>(entity =>
+        modelBuilder.Entity<ListasNominales>(entity =>
         {
             entity.HasKey(e => e.IdListaNominal);
 
@@ -80,7 +80,7 @@ public partial class VotAppDbContext : DbContext
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<Votante>(entity =>
+        modelBuilder.Entity<Votantes>(entity =>
         {
             entity.HasKey(e => e.ClaveElector);
 
@@ -110,13 +110,13 @@ public partial class VotAppDbContext : DbContext
                 .HasMaxLength(15)
                 .IsUnicode(false);
 
-            entity.HasOne(d => d.FkidListaNominalNavigation).WithMany(p => p.Votante)
+            entity.HasOne(d => d.FkidListaNominalNavigation).WithMany(p => p.Votantes)
                 .HasForeignKey(d => d.FkidListaNominal)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Votante_ListaNominal");
         });
 
-        modelBuilder.Entity<Voto>(entity =>
+        modelBuilder.Entity<Votos>(entity =>
         {
             entity.HasKey(e => e.IdVoto);
 
@@ -124,12 +124,12 @@ public partial class VotAppDbContext : DbContext
             entity.Property(e => e.FkidCandidato).HasColumnName("FKIdCandidato");
             entity.Property(e => e.FkidListaNominal).HasColumnName("FKIdListaNominal");
 
-            entity.HasOne(d => d.FkidCandidatoNavigation).WithMany(p => p.Voto)
+            entity.HasOne(d => d.FkidCandidatoNavigation).WithMany(p => p.Votos)
                 .HasForeignKey(d => d.FkidCandidato)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Voto_Candidato");
 
-            entity.HasOne(d => d.FkidListaNominalNavigation).WithMany(p => p.Voto)
+            entity.HasOne(d => d.FkidListaNominalNavigation).WithMany(p => p.Votos)
                 .HasForeignKey(d => d.FkidListaNominal)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Voto_ListaNominal");
