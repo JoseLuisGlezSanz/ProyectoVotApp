@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("VotAppApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9e113a5e23b966d62502b63a911b5ad90347e715")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+35e688efe33249e6e6a65be35245616249c63bb9")]
 [assembly: System.Reflection.AssemblyProductAttribute("VotAppApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("VotAppApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
