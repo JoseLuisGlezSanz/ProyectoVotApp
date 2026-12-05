@@ -65,30 +65,6 @@ namespace VotAppApi.Controllers
             return voto;
         }
 
-        // Crear Voto directo 
-        [HttpPost] // http://localhost:5220/api/Votos
-        public async Task<ActionResult<Votos>> Crear(Votos voto)
-        {
-            var listaNominal = await _db.ListasNominales.FindAsync(voto.FkidListaNominal);
-            if (listaNominal is null)
-                return BadRequest($"No existe una lista nominal con el Id: {voto.FkidListaNominal}.");
-
-            if (!listaNominal.Activa)
-                return BadRequest("La lista nominal indicada no está activa para recibir votos.");
-
-            if (!await _db.Candidatos.AnyAsync(c => c.IdCandidato == voto.FkidCandidato))
-                return BadRequest($"No existe un candidato con el Id: {voto.FkidCandidato}.");
-
-            // Si no se envía fecha, asignar la actual del servidor
-            if (voto.FechaHoraEmision == default)
-                voto.FechaHoraEmision = DateTime.Now;
-
-            await _db.Votos.AddAsync(voto);
-            await _db.SaveChangesAsync();
-
-            return CreatedAtAction("GetVotos", new { id = voto.IdVoto }, voto);
-        }
-
         // Emitir Voto validando al Votante
         [HttpPost("EmitirVoto")] // http://localhost:5220/api/Votos/EmitirVoto?claveElector=GNSNJL04122230H300
         public async Task<ActionResult<Votos>> EmitirVoto(string claveElector, Votos voto)
@@ -124,8 +100,5 @@ namespace VotAppApi.Controllers
 
             return CreatedAtAction("GetVotos", new { id = voto.IdVoto }, voto);
         }
-
-        // Nota: Por integridad electoral, los votos no se deben editar ni eliminar una vez emitidos.
-        // Si necesitas métodos Put o Delete para pruebas escolares, avísame y los agregamos.
     }
 }

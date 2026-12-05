@@ -105,5 +105,45 @@ namespace VotAppApi.Controllers
             await _db.SaveChangesAsync();
             return NoContent();
         }
+
+        // Inicio de sesión del administrador
+        [HttpPost("Login")] // http://localhost:5220/api/Administradores/Login
+        public async Task<IActionResult> Login(LoginAdministradoresDTO datos)
+        {
+            // 1. Validar que los campos no estén vacíos
+            if (string.IsNullOrWhiteSpace(datos.Correo) ||
+                string.IsNullOrWhiteSpace(datos.Contraseña))
+            {
+                return BadRequest("El correo y la contraseña son obligatorios.");
+            }
+
+            // 2. Buscar al administrador por su correo
+            var administrador = await _db.Administradores
+                .AsNoTracking()
+                .FirstOrDefaultAsync(a => a.Correo == datos.Correo);
+
+            // 3. Verificar que el administrador exista
+            if (administrador == null)
+            {
+                return Unauthorized("Correo o contraseña incorrectos.");
+            }
+
+            // 4. Comparar la contraseña
+            if (administrador.Contraseña != datos.Contraseña)
+            {
+                return Unauthorized("Correo o contraseña incorrectos.");
+            }
+
+            // 5. Devolver información del administrador
+            return Ok(new
+            {
+                mensaje = "Inicio de sesión exitoso.",
+                idAdministrador = administrador.IdAdministrador,
+                nombre = administrador.Nombre,
+                apellidos = administrador.Apellidos,
+                correo = administrador.Correo,
+                fkIdListaNominal = administrador.FkidListaNominal
+            });
+        }
     }
 }

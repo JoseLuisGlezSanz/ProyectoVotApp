@@ -1,0 +1,46 @@
+<h1 class="text-center fw-bold mb-4">VotAPP</h1>
+
+<div class="row justify-content-center align-items-center g-4">
+    @if(mostrarCredencial()){
+        <div class="col-lg-6 text-center">
+            <img class="credencial" src="/imagenes/img2.png" alt="Credencial para votar">
+        </div>
+    }
+
+    <div class="col-lg-5 col-md-8">
+        <form [formGroup]="form" (ngSubmit)="iniciarSesion()" class="d-grid gap-3 text-center">
+            <div>
+                <img class="icono-usuario" src="/imagenes/img1.png" alt="Usuario">
+            </div>
+
+            <select formControlName="rol" class="form-select">
+                <option value="">Selecciona un rol</option>
+                <option value="Votante">Votante</option>
+                <option value="Administrador">Administrador</option>
+            </select>
+
+            <input formControlName="usuario" type="text" class="form-control form-control-lg" [placeholder]="etiquetaUsuario()">
+
+            <div class="input-group">
+                <input formControlName="contrasena" [type]="verContrasena() ? 'text' : 'password'" class="form-control form-control-lg" placeholder="Contraseña">
+                <button type="button" class="btn btn-outline-secondary" (click)="verContrasena.set(!verContrasena())">
+                    <img class="ojo" [src]="verContrasena() ? '/imagenes/ojo-abierto.png' : '/imagenes/ojo-cerrado.png'" alt="Mostrar u ocultar contraseña">
+                </button>
+            </div>
+
+            @if(error()){
+                <div class="alert alert-danger mb-0" role="alert">{{error()}}</div>
+            }
+
+            <div>
+                <button type="submit" class="btn btn-primary btn-lg px-5" [disabled]="form.invalid || cargando()">
+                    {{cargando() ? 'Entrando...' : 'Iniciar Sesión'}}
+                </button>
+            </div>
+
+            @if(mostrarCredencial()){
+                <a href="https://listanominal.ine.mx/scpln/" target="_blank" rel="noopener">Verificación del INE</a>
+            }
+        </form>
+    </div>
+</div>

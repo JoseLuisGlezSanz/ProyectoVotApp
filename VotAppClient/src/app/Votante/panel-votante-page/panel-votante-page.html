@@ -1,0 +1,26 @@
+<div class="row align-items-center g-4">
+    <div class="col-lg-6 text-center">
+        <img class="portada" src="/imagenes/votando.png" alt="Voto en las urnas">
+    </div>
+
+    <div class="col-lg-6">
+        <h2 class="text-center mb-4">
+            Bienvenido, {{sesion.datos()?.nombre}}. Esperamos que su proceso de votación sea fácil, seguro y confiable...
+        </h2>
+
+        <div class="d-grid gap-3">
+            <a routerLink="/votante/votar" class="opcion d-flex align-items-center gap-3 p-3 text-body text-decoration-none fs-5">
+                <img src="/imagenes/checkIcon.png" alt="Votar">
+                <span class="flex-grow-1 text-center">¡¡Vota Ya!!</span>
+            </a>
+            <a routerLink="/votante/informacion" class="opcion d-flex align-items-center gap-3 p-3 text-body text-decoration-none fs-5">
+                <img src="/imagenes/userIcon.png" alt="Información personal">
+                <span class="flex-grow-1 text-center">Información Personal</span>
+            </a>
+            <a routerLink="/votante/resultados" class="opcion d-flex align-items-center gap-3 p-3 text-body text-decoration-none fs-5">
+                <img src="/imagenes/statsIcon.png" alt="Resultados">
+                <span class="flex-grow-1 text-center">Resultados en Tiempo Real</span>
+            </a>
+        </div>
+    </div>
+</div>
