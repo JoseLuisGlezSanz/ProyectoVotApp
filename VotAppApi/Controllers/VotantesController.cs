@@ -131,5 +131,51 @@ namespace VotAppApi.Controllers
             await _db.SaveChangesAsync();
             return NoContent();
         }
+
+        // Inicio de sesión del votante
+        [HttpPost("Login")] //http://localhost:5220/api/Votantes
+        public async Task<IActionResult> Login(LoginVotantesDTO datos)
+        {
+            // 1. Validar que los campos no estén vacíos
+            if (string.IsNullOrWhiteSpace(datos.ClaveElector) ||
+                string.IsNullOrWhiteSpace(datos.Contraseña))
+            {
+                return BadRequest("La clave de elector y la contraseña son obligatorias.");
+            }
+
+            // 2. Buscar al votante por su clave de elector
+            var votante = await _db.Votantes
+                .AsNoTracking()
+                .FirstOrDefaultAsync(v => v.ClaveElector == datos.ClaveElector);
+
+            // 3. Verificar que el votante exista
+            if (votante == null)
+            {
+                return Unauthorized("Clave de elector o contraseña incorrectas.");
+            }
+
+            // 4. Verificar que la credencial esté vigente
+            if (!votante.EstadoCredencial)
+            {
+                return Unauthorized("La credencial del votante no está vigente.");
+            }
+
+            // 5. Comparar la contraseña
+            if (votante.Contraseña != datos.Contraseña)
+            {
+                return Unauthorized("Clave de elector o contraseña incorrectas.");
+            }
+
+            // 6. Devolver información del votante
+            return Ok(new
+            {
+                mensaje = "Inicio de sesión exitoso.",
+                claveElector = votante.ClaveElector,
+                nombre = votante.Nombre,
+                apellidos = votante.Apellidos,
+                correo = votante.Correo,
+                estatusVotacion = votante.EstatusVotacion
+            });
+        }
     }
 }
