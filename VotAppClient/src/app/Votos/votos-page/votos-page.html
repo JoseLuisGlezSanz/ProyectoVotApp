@@ -1,0 +1,71 @@
+<div class="card mb-4">
+    <div class="card-header">Registrar voto (prueba)</div>
+    <div class="card-body">
+        <form [formGroup]="form" (ngSubmit)="guardar()" class="row g-3">
+            <div class="col-md-5">
+                <select formControlName="fkidCandidato" class="form-select">
+                    <option [ngValue]="0">Seleccione un candidato</option>
+                    @for(c of candidatos(); track c.idCandidato){
+                        <option [ngValue]="c.idCandidato">{{c.nombreCandidato}}</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-4">
+                <select formControlName="fkidListaNominal" class="form-select">
+                    <option [ngValue]="0">Seleccione una lista nominal</option>
+                    @for(l of listas(); track l.idListaNominal){
+                        <option [ngValue]="l.idListaNominal">{{l.nombreEstado}}</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-3 d-grid">
+                <button type="submit" class="btn btn-primary" [disabled]="form.invalid">Agregar</button>
+            </div>
+        </form>
+    </div>
+</div>
+@if(error()){
+    <div class="alert alert-danger" role="alert">{{error()}}</div>
+}
+@if(mensaje()){
+    <div class="alert alert-success" role="alert">{{mensaje()}}</div>
+}
+
+<div class="row mb-3">
+    <div class="col-md-5">
+        <select class="form-select" (change)="cambiarFiltro($any($event.target).value)">
+            <option value="0">Todas las listas nominales</option>
+            @for(l of listas(); track l.idListaNominal){
+                <option [value]="l.idListaNominal">{{l.nombreEstado}}</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-7 text-md-end align-self-center">
+        <span class="text-body-secondary">Votos mostrados: {{votosFiltrados().length}}</span>
+    </div>
+</div>
+
+<table class="table table-striped table-hover">
+    <thead class="table-light">
+        <tr class="text-center">
+            <th>Id</th>
+            <th>Fecha y hora</th>
+            <th>Candidato</th>
+            <th>Lista nominal</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for(v of votosFiltrados(); track v.idVoto){
+            <tr>
+                <td class="text-center">{{v.idVoto}}</td>
+                <td class="text-center">{{v.fechaHoraEmision | date:'dd/MM/yyyy HH:mm:ss'}}</td>
+                <td>{{v.fkidCandidatoNavigation?.nombreCandidato}}</td>
+                <td class="text-center"><span class="badge text-bg-primary">{{v.fkidListaNominalNavigation?.nombreEstado}}</span></td>
+            </tr>
+        } @empty {
+            <tr>
+                <td colspan="4" class="text-center">Todavía no hay votos registrados.</td>
+            </tr>
+        }
+    </tbody>
+</table>

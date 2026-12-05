@@ -1,0 +1,54 @@
+<div class="card mb-4">
+    <div class="card-header">{{actualizando() ? 'Actualizar Candidato' : 'Nuevo Candidato'}}</div>
+    <div class="card-body">
+        <form [formGroup]="form" (ngSubmit)="guardar()" class="row g-3">
+            <div class="col-md-7">
+                <input formControlName="nombreCandidato" type="text" class="form-control" placeholder="Nombre del candidato">
+            </div>
+            <div class="col-md-5">
+                <input formControlName="partidoCoalicion" type="text" class="form-control" placeholder="Partido o coalición">
+            </div>
+            <div class="col-12 d-flex justify-content-end gap-2">
+                @if(actualizando()){
+                    <button type="button" class="btn btn-outline-secondary" (click)="cancelar()">Cancelar</button>
+                }
+                <button type="submit" class="{{actualizando() ? 'btn btn-warning' : 'btn btn-primary'}}" [disabled]="form.invalid">
+                    {{actualizando() ? 'Actualizar' : 'Agregar'}}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+@if(error()){
+    <div class="alert alert-danger" role="alert">{{error()}}</div>
+}
+
+<table class="table table-striped table-hover align-middle">
+    <thead class="table-light">
+        <tr class="text-center">
+            <th>Id</th>
+            <th>Foto</th>
+            <th>Candidato</th>
+            <th>Partido / Coalición</th>
+            <th class="text-center">Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for(c of candidatos(); track c.idCandidato){
+            <tr>
+                <td class="text-center">{{c.idCandidato}}</td>
+                <td class="text-center"><img class="miniatura" [src]="foto(c.nombreCandidato)" [alt]="c.nombreCandidato"></td>
+                <td>{{c.nombreCandidato}}</td>
+                <td class="text-center"><span class="badge text-bg-primary">{{c.partidoCoalicion}}</span></td>
+                <td class="text-center">
+                    <button type="button" class="btn btn-sm btn-outline-warning me-4" (click)="actualizar(c)">Actualizar</button>
+                    <button type="button" class="btn btn-sm btn-outline-danger" (click)="eliminar(c.idCandidato)">Eliminar</button>
+                </td>
+            </tr>
+        } @empty {
+            <tr>
+                <td colspan="5" class="text-center">Todavía no hay candidatos registrados.</td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,70 @@
+<div class="card mb-4">
+    <div class="card-header">{{actualizando() ? 'Actualizar Administrador' : 'Nuevo Administrador'}}</div>
+    <div class="card-body">
+        <form [formGroup]="form" (ngSubmit)="guardar()" class="row g-3">
+            <div class="col-md-4">
+                <input formControlName="nombre" type="text" class="form-control" placeholder="Nombre">
+            </div>
+            <div class="col-md-8">
+                <input formControlName="apellidos" type="text" class="form-control" placeholder="Apellidos">
+            </div>
+            <div class="col-md-5">
+                <input formControlName="correo" type="email" class="form-control" placeholder="Correo electrónico">
+            </div>
+            <div class="col-md-3">
+                <input formControlName="contrasena" type="text" class="form-control" placeholder="Contraseña">
+            </div>
+            <div class="col-md-4">
+                <select formControlName="fkidListaNominal" class="form-select">
+                    <option [ngValue]="0">Seleccione una lista nominal</option>
+                    @for(l of listas(); track l.idListaNominal){
+                        <option [ngValue]="l.idListaNominal">{{l.nombreEstado}}</option>
+                    }
+                </select>
+            </div>
+            <div class="col-12 d-flex justify-content-end gap-2">
+                @if(actualizando()){
+                    <button type="button" class="btn btn-outline-secondary" (click)="cancelar()">Cancelar</button>
+                }
+                <button type="submit" class="{{actualizando() ? 'btn btn-warning' : 'btn btn-primary'}}" [disabled]="form.invalid">
+                    {{actualizando() ? 'Actualizar' : 'Agregar'}}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+@if(error()){
+    <div class="alert alert-danger" role="alert">{{error()}}</div>
+}
+
+<table class="table table-striped table-hover">
+    <thead class="table-light">
+        <tr class="text-center">
+            <th>Id</th>
+            <th>Administrador</th>
+            <th>Correo</th>
+            <th>Lista nominal</th>
+            <th>Contraseña</th>
+            <th class="text-center">Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for(a of administradores(); track a.idAdministrador){
+            <tr>
+                <td class="text-center">{{a.idAdministrador}}</td>
+                <td>{{a.nombre}} {{a.apellidos}}</td>
+                <td>{{a.correo}}</td>
+                <td class="text-center"><span class="badge text-bg-primary">{{nombreEstado(a.fkidListaNominal)}}</span></td>
+                <td class="text-center">••••••••</td>
+                <td class="text-center">
+                    <button type="button" class="btn btn-sm btn-outline-warning me-4" (click)="actualizar(a)">Actualizar</button>
+                    <button type="button" class="btn btn-sm btn-outline-danger" (click)="eliminar(a.idAdministrador)">Eliminar</button>
+                </td>
+            </tr>
+        } @empty {
+            <tr>
+                <td colspan="6" class="text-center">Todavía no hay administradores registrados.</td>
+            </tr>
+        }
+    </tbody>
+</table>

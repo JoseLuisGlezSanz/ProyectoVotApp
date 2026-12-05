@@ -1,0 +1,47 @@
+<h2 class="text-center fw-bold mb-2">Resultados en Tiempo Real.</h2>
+<p class="text-center text-body-secondary mb-4">
+    {{titulo()}} · Votos emitidos: {{totalVotos()}}
+    @if(actualizado()){ · Actualizado a las {{actualizado()}} }
+</p>
+
+@if(error()){
+    <div class="alert alert-danger" role="alert">{{error()}}</div>
+}
+
+<div class="row mb-4 justify-content-center">
+    <div class="col-md-5">
+        <select class="form-select" (change)="cambiarEstado($any($event.target).value)">
+            <option value="0" [selected]="idEstado() === 0">Todo el País</option>
+            @for(l of listas(); track l.idListaNominal){
+                <option [value]="l.idListaNominal" [selected]="idEstado() === l.idListaNominal">{{l.nombreEstado}}</option>
+            }
+        </select>
+    </div>
+</div>
+
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4 justify-content-center mb-4">
+    @for(c of candidatos(); track c.idCandidato){
+        <div class="col">
+            <div class="card h-100 text-center">
+                <img class="card-img-top foto" [src]="foto(c.nombreCandidato)" [alt]="c.nombreCandidato">
+                <div class="card-body">
+                    <p class="fw-semibold text-uppercase mb-2">{{c.nombreCandidato}}</p>
+                    <p class="mb-1">Votos: <strong>{{c.totalVotos}}</strong></p>
+                    <p class="mb-0">Porcentaje: <strong>{{c.porcentaje.toFixed(2)}}%</strong></p>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<div class="card">
+    <div class="card-header">Gráfica de votos · {{titulo()}}</div>
+    <div class="card-body">
+        @if(totalVotos() === 0){
+            <p class="text-center text-body-secondary">Todavía no hay votos emitidos.</p>
+        }
+        <div class="grafica">
+            <canvas #grafica></canvas>
+        </div>
+    </div>
+</div>
